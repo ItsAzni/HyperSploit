@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.IO.Compression;
 using System.Net;
 using System.Runtime.InteropServices;
@@ -289,7 +288,6 @@ public static class Program {
             using (var src = assembly.GetManifestResourceStream(file)!)
             using (var dst = new FileStream(path, FileMode.Create, FileAccess.Write))
                 src.CopyTo(dst);
-            Process.Start("chmod", ["+x", path]);
         }
 
         return root;
